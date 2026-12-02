@@ -1,0 +1,14 @@
+{
+  "name": "@payment-pet/pet-visuals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./theme": "./src/theme.ts",
+    "./coin-art": "./src/coin-art.ts",
+    "./spritesheet.webp": "./assets/desktop-pet/spritesheet.webp",
+    "./atlas-info.json": "./assets/desktop-pet/asset-info.json",
+    "./coins.wav": "./assets/audio/coins.wav",
+    "./audio-info.json": "./assets/audio/asset-info.json"
+  }
+}

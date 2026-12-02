@@ -62,7 +62,7 @@ def build_atlas(source, extractor_path, desktop):
                 raise ValueError(f"Frame touches a cell edge: {state}/{index}")
             atlas.paste(cell, (index * cell.width, row["row"] * cell.height))
 
-    output = desktop / "assets/desktop-pet/spritesheet.webp"
+    output = desktop.parents[1] / "packages/pet-visuals/assets/desktop-pet/spritesheet.webp"
     output.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(output, lossless=True, method=6)
     metadata = {

@@ -1,6 +1,17 @@
 name: GitHub Pages
 
 on:
+  push:
+    branches: ['**']
+    paths: &web_paths
+      - 'apps/web/**'
+      - 'packages/pet-visuals/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths: *web_paths
   workflow_dispatch:
     inputs:
       publish:
@@ -14,6 +25,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
     outputs:
       publish: ${{ steps.visibility.outputs.publish }}
     steps:
@@ -24,15 +38,18 @@ jobs:
         with:
           node-version: 24.21.0
           package-manager-cache: false
-      - name: Install dependencies
+      - name: Install website dependencies
+        working-directory: .
         run: |
           npm install --global "$(node -p "require('./package.json').packageManager")"
-          pnpm install --frozen-lockfile
+          pnpm --filter "payment-pet-site..." install --frozen-lockfile
+      - name: Test the website
+        run: pnpm test
       - name: Build the static site
-        run: pnpm --filter payment-pet-site build --base "/${GITHUB_REPOSITORY#*/}"
+        run: pnpm build --base "/${GITHUB_REPOSITORY#*/}"
       - name: Check whether the website can be published
         id: visibility
-        if: inputs.publish && github.ref_name == github.event.repository.default_branch
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -46,13 +63,13 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: website-preview
-          path: site/dist
+          path: apps/web/dist
           if-no-files-found: error
       - name: Upload the Pages artifact
         if: steps.visibility.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: site/dist
+          path: apps/web/dist
 
   deploy:
     needs: build

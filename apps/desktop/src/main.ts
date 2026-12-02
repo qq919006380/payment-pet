@@ -6,7 +6,7 @@ import { CelebrationQueue } from './celebration-queue.ts';
 import { messages, operationNote, stateNote, type Language } from './i18n.ts';
 import { watchPetHitRegions } from './pet-hit-regions.ts';
 import { PetView, popperAimAnchor, popperBarrelLengthX, popperGripOffsetX, popperWindupMs } from './pet-view.ts';
-import sheet from '../assets/desktop-pet/spritesheet.webp?url';
+import sheet from '@payment-pet/pet-visuals/spritesheet.webp?url';
 import './style.css';
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;

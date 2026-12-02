@@ -38,6 +38,6 @@ wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
 wav.writeUInt32LE(rate, 24); wav.writeUInt32LE(rate * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34);
 wav.write('data', 36); wav.writeUInt32LE(samples.length * 2, 40);
 for (let index = 0; index < samples.length; index++) wav.writeInt16LE(Math.round(samples[index] / peak * .5 * 32767), 44 + index * 2);
-const output = fileURLToPath(new URL('../artifacts/generated-coin-sound.wav', import.meta.url));
+const output = fileURLToPath(new URL('../../../artifacts/generated-coin-sound.wav', import.meta.url));
 await mkdir(dirname(output), { recursive: true }); await writeFile(output, wav);
 console.log(`Generated ${duration}s mono PCM audition (${wav.length} bytes): ${output}`);

@@ -1,5 +1,5 @@
-import { createCoinFaces } from '../../../src/coin-art.ts';
-import { PANCAKE_THEME, type PetAnimation } from '../../../src/theme.ts';
+import { createCoinFaces } from '@payment-pet/pet-visuals/coin-art';
+import { PANCAKE_THEME, type PetAnimation } from '@payment-pet/pet-visuals/theme';
 
 const amountFrames: Keyframe[] = [
   { offset: 0, opacity: 0, transform: 'translateY(.45em) scale(.92)', easing: 'ease-out' },

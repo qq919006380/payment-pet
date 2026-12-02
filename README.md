@@ -54,39 +54,44 @@ The atlas follows the official OpenAI hatch-pet V1 layout: 1536×1872, eight col
 
 ## Local development
 
-The desktop app at the repository root and the Astro website in `site/` share one pnpm workspace and lockfile. Use Node.js 24.21 or later in the 24.x series and the pnpm version pinned in the root `package.json`. To build the desktop app, also install stable Rust and the native tools for the target OS. macOS needs Xcode Command Line Tools. Windows needs Rust MSVC, C++ build tools and WebView2.
+The Tauri desktop app (`apps/desktop/`) and Astro website (`apps/web/`) share their pet artwork, coin effects and audio through `packages/pet-visuals/`. Install dependencies once at the repository root, using Node.js 24.21 or later in the 24.x series and the pnpm version pinned in the root `package.json`. The workspace uses a single `pnpm-lock.yaml`. To build the desktop app, also install stable Rust and the native tools for the target OS. macOS needs Xcode Command Line Tools. Windows needs Rust MSVC, C++ build tools and WebView2.
 
 ```sh
 # Pancake Pet repository root
 pnpm install --frozen-lockfile
 
-# Website (local preview or static build in site/dist)
+# Website (development server or static build in apps/web/dist/)
 pnpm --filter payment-pet-site dev
 pnpm --filter payment-pet-site build
 
-# Desktop app
+# Desktop frontend (development server or production build)
+pnpm dev
+pnpm build
+
+# Full desktop app, including the native host
 pnpm tauri dev
 
-# Native installer (macOS .app/.dmg; Windows NSIS/MSI)
+# Native installer (macOS .app/.dmg or Windows NSIS/MSI)
 pnpm tauri build
 ```
 
-Build natively for macOS arm64/x64 or Windows x64. Build outputs are under `src-tauri/target/release/bundle/`. Developer builds are unsigned or ad-hoc signed. Payment monitoring at runtime uses the installed `pancake` command and its own dependencies. Set `PANCAKE_CLI_PATH` to an absolute executable path to select a specific CLI installation.
+Build natively for macOS arm64/x64 or Windows x64. Build outputs are under `apps/desktop/src-tauri/target/release/bundle/`. Developer builds are unsigned or ad-hoc signed. Payment monitoring at runtime uses the installed `pancake` command and its own dependencies. Set `PANCAKE_CLI_PATH` to an absolute executable path to select a specific CLI installation.
 
 ```sh
 pnpm typecheck
 pnpm check:assets
+# Run desktop and website tests
 pnpm test
-cargo fmt --manifest-path src-tauri/Cargo.toml --check
-cargo test --locked --manifest-path src-tauri/Cargo.toml
-cargo clippy --locked --manifest-path src-tauri/Cargo.toml -- -D warnings
+cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check
+cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+cargo clippy --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -- -D warnings
 ```
 
 The watcher tests cover polling, delivery and the CLI adapter with synthetic payment fixtures. Native exporter tests inspect the ZIP allowlist and verify that existing files are preserved. Verify dragging, tray quit, sleep/wake, scaling, fresh installation and Codex import on each platform before release.
 
 ## Releases
 
-Pushing to the private source repository runs desktop CI. Successful builds keep their installers as GitHub Actions artifacts for 14 days. The live website is served from the `main` branch of the separate [payment-pet-site repository](https://github.com/qq919006380/payment-pet-site). Publishing to that repository is a separate step.
+On pushes and pull requests, desktop changes run the macOS and Windows checks, and website changes run the website tests and static build. Changes to the shared pet package or root pnpm configuration run both workflows. You can also run either workflow manually. Successful desktop builds store installers as GitHub Actions artifacts for 14 days. Website builds in the private source repository produce a `website-preview` artifact. To update the live website, publish the static files to the `main` branch of the separate [payment-pet-site repository](https://github.com/qq919006380/payment-pet-site).
 
 Run this from the workspace root to build the website locally against the existing Mac beta.
 
@@ -98,16 +103,18 @@ This sets the download link. The matching ZIP and its `.sha256` file live under 
 
 ## Structure
 
-- `watcher/`: desktop-owned polling, deduplication, pending payments and the read-only CLI adapter.
-- `src/connector-protocol.ts`: watcher messages and amount display.
-- `src/theme.ts`: desktop sprite timing and atlas layout.
-- `src/`: pet renderer, full-display coin shower and settings UI.
-- `src-tauri/`: native lifecycle, tray, power notifications, connector supervision and public skin exporter.
-- `assets/pets/pancake/`: Codex V1 artwork, manifest, preview and provenance.
-- `assets/desktop-pet/`: higher-resolution versions of the same 57 frames, rebuilt from the archived source strips with `scripts/build-desktop-pet-atlas.py`. The desktop canvas uses the selected size and screen pixel density; the Codex export keeps its original grid and resolution.
+- `apps/desktop/src/` contains the pet renderer, full-display coin shower and settings UI. `connector-protocol.ts` defines watcher messages and amount display.
+- `apps/desktop/watcher/` handles polling, deduplication, pending payments and the read-only CLI adapter.
+- `apps/desktop/src-tauri/` contains the native lifecycle, tray, power notifications, connector supervision and public skin exporter.
+- `apps/desktop/assets/pets/pancake/` contains the Codex V1 artwork, manifest, preview and provenance.
+- `apps/desktop/scripts/` contains desktop tests and asset tools, including `check-pet-assets.mjs` and `build-desktop-pet-atlas.py`.
+- `apps/web/` contains the Astro homepage, Waffo setup guide and website tests.
+- `packages/pet-visuals/src/` holds the sprite timing and atlas layout in `theme.ts` and the coin artwork in `coin-art.ts`. Both apps use these files.
+- `packages/pet-visuals/assets/` holds the coin sound and credits under `audio/` and the higher-resolution 57-frame atlas under `desktop-pet/`. The desktop atlas build script rebuilds it from the archived source strips. The desktop canvas uses the selected size and screen pixel density, and the Codex export keeps its original grid and resolution.
+- `artifacts/` holds local outputs, including beta archives.
 
 The renderer receives sanitized state and visual actions through the native host. It has no general shell/filesystem/network capability and never receives the session token. The internal versioned NDJSON protocol runs over inherited pipes; no listening port is opened by the app.
 
 Successful-payment celebrations and **撒金币 / Coin shower** play the selected 3.7-second stereo coin shower, including zero-amount payments and when amounts are hidden. Playback uses native macOS/Windows audio and follows system output and volume; it does not request microphone access or loop. Repeated playback replaces the previous clip. The audio is separate from the Codex appearance export.
 
-Sound effects by [Sonilo](https://sonilo.com/royalty-free-sound-effects/objects/cascading-coin-pour-spill?ref=hVFWfCy4). The selected edit uses an officially downloaded MP3 excerpt with the approved toss/landing amplitude envelope and unchanged pitch/speed. Source, processing and SHA-256 are recorded in `assets/audio/asset-info.json`; `CREDITS.txt` is bundled beside the WAV. The project owner confirmed permission to distribute this edit with the Payment Pet website and desktop app. `node scripts/generate-coin-sound.mjs` writes an independent synthetic audition to `artifacts/generated-coin-sound.wav` and does not replace the selected asset.
+Sound effects by [Sonilo](https://sonilo.com/royalty-free-sound-effects/objects/cascading-coin-pour-spill?ref=hVFWfCy4). The selected edit uses an officially downloaded MP3 excerpt with the approved toss/landing amplitude envelope and unchanged pitch/speed. Source, processing and SHA-256 are recorded in `packages/pet-visuals/assets/audio/asset-info.json`. `CREDITS.txt` is bundled beside the WAV. The project owner confirmed permission to distribute this edit with the Payment Pet website and desktop app. `node apps/desktop/scripts/generate-coin-sound.mjs` writes an independent synthetic audition to `artifacts/generated-coin-sound.wav` and does not replace the selected asset.

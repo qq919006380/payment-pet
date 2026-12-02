@@ -1,5 +1,6 @@
 packages:
-  - site
+  - 'apps/*'
+  - 'packages/*'
 
 minimumReleaseAgeExclude:
   - '@tauri-apps/api@2.12.5'

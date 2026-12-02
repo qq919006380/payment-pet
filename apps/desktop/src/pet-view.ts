@@ -1,5 +1,5 @@
-import { PANCAKE_THEME, animationFrame, type PetAnimation } from './theme.ts';
-import { createCoinFaces, drawCoin, mirrorCoinSize, type CoinFaces } from './coin-art.ts';
+import { PANCAKE_THEME, animationFrame, type PetAnimation } from '@payment-pet/pet-visuals/theme';
+import { createCoinFaces, drawCoin, mirrorCoinSize, type CoinFaces } from '@payment-pet/pet-visuals/coin-art';
 import { opaqueHitRegions, placeHitRegions, type HitRegion } from './pet-hit-regions.ts';
 
 interface Coin { x: number; y: number; vx: number; vy: number; life: number; spin: number; tilt: number; faces: CoinFaces }

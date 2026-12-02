@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { createCoinFaces, drawCoin, mirrorCoinSize, type CoinFaces } from './coin-art.ts';
+import { createCoinFaces, drawCoin, mirrorCoinSize, type CoinFaces } from '@payment-pet/pet-visuals/coin-art';
 import { messages, type Language } from './i18n.ts';
 import './coin-shower.css';
 

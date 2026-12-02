@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import desktopInfo from '@payment-pet/pet-visuals/atlas-info.json' with { type: 'json' };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../assets/pets/pancake');
 const manifest = JSON.parse(await readFile(resolve(root, 'pet.json'), 'utf8'));
@@ -17,9 +18,7 @@ for (const [name, record] of Object.entries(info.files)) {
   const bytes = await readFile(resolve(root, name));
   if (bytes.length !== record.bytes || createHash('sha256').update(bytes).digest('hex') !== record.sha256) throw Error(`Asset QA hash changed: ${name}`);
 }
-const desktop = resolve(root, '../../desktop-pet');
-const desktopInfo = JSON.parse(await readFile(resolve(desktop, 'asset-info.json'), 'utf8'));
-const desktopSheet = await readFile(resolve(desktop, 'spritesheet.webp'));
+const desktopSheet = await readFile(new URL(import.meta.resolve('@payment-pet/pet-visuals/spritesheet.webp')));
 if (desktopInfo.cellWidth !== 2 * info.atlas.cell_width || desktopInfo.cellHeight !== 2 * info.atlas.cell_height ||
     desktopInfo.width !== 2 * info.atlas.width || desktopInfo.height !== 2 * info.atlas.height ||
     desktopInfo.codexAtlasSha256 !== info.files['spritesheet.webp'].sha256 ||

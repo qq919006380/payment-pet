@@ -46,7 +46,7 @@ extern "system" {
 mod tests {
     #[test]
     fn bundled_coin_clip_is_short_non_silent_unclipped_pcm() {
-        let bytes = include_bytes!("../../assets/audio/coins.wav");
+        let bytes = include_bytes!("../../../../packages/pet-visuals/assets/audio/coins.wav");
         assert_eq!(&bytes[0..4], b"RIFF");
         assert_eq!(&bytes[8..16], b"WAVEfmt ");
         assert_eq!(u16::from_le_bytes(bytes[20..22].try_into().unwrap()), 1);

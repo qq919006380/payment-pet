@@ -6,7 +6,7 @@ import { CelebrationQueue } from '../src/celebration-queue.ts';
 import { coinCurrencySymbol, formatMoney } from '../src/connector-protocol.ts';
 import { messages, operationNote, stateNote } from '../src/i18n.ts';
 import { normalizeHitRegions, opaqueHitRegions, placeHitRegions } from '../src/pet-hit-regions.ts';
-import { animationFrame, PANCAKE_THEME } from '../src/theme.ts';
+import { animationFrame, PANCAKE_THEME } from '@payment-pet/pet-visuals/theme';
 
 test('pet hit bands keep the detached paw and leave the transparent body margin and gap open', () => {
   const rows = [

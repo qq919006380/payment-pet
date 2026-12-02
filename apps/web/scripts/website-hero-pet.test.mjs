@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mountHeroPet } from '../site/src/scripts/hero-pet.ts';
+import { mountHeroPet } from '../src/scripts/hero-pet.ts';
 
 test('the home pet launches from its position in the viewport and enables sound on click', async () => {
   const originalMatchMedia = globalThis.matchMedia;
