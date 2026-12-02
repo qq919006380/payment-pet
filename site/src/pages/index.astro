@@ -1,11 +1,20 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { sitePath } from '../site-path';
+import '../styles/hero-pet.css';
+import petAtlas from '../../../assets/desktop-pet/spritesheet.webp';
+import { PANCAKE_THEME } from '../../../src/theme';
 
 const previewDownload = import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL;
 const guideUrl = sitePath('/waffo-payment-notifications/');
 const petImage = sitePath('/media/pet.png');
-const demoVideo = sitePath('/media/coin-shower.mp4');
+// The current clip is for local evaluation while distribution rights are unverified.
+const coinSound = import.meta.env.DEV ? (await import('../../../assets/audio/coins.wav?url')).default : undefined;
+const petStyle = {
+  '--pet-atlas': `url("${petAtlas.src}")`,
+  '--pet-atlas-size': `${PANCAKE_THEME.columns * 100}% ${PANCAKE_THEME.rows * 100}%`,
+  '--pet-aspect-ratio': `${PANCAKE_THEME.width} / ${PANCAKE_THEME.height}`,
+};
 ---
 
 <SiteLayout
@@ -21,28 +30,22 @@ const demoVideo = sitePath('/media/coin-shower.mp4');
         <p class="lede">The desktop pet that showers your screen with gold coins when a payment succeeds.</p>
         <div class="button-row">
           {previewDownload && <a class="button button-primary" href={previewDownload} download>Download Mac preview</a>}
-          <a class:list={['button', previewDownload ? 'button-outline' : 'button-primary']} href="#demo" data-play-demo>Watch the demo</a>
-          {!previewDownload && <a class="button button-outline" href={guideUrl}>Set up Waffo</a>}
+          <a class:list={['button', previewDownload ? 'button-outline' : 'button-primary']} href={guideUrl}>Set up Waffo</a>
         </div>
         <p class="requirements-line">Current build runs on Apple silicon Macs{previewDownload && ' · Local test build'}</p>
       </div>
 
-      <figure class="demo-panel" id="demo">
-        <div class="demo-top">
-          <img src={petImage} alt="" />
-          <span>Payment Pet</span>
-          <span class="demo-tag">Coin shower preview</span>
-        </div>
-        <div class="demo-screen">
-          <video controls playsinline preload="metadata" poster={sitePath('/media/coin-shower-poster.webp')} aria-label="Payment Pet coin shower preview">
-            <source src={demoVideo} type="video/mp4" />
-            <a href={demoVideo}>Open the coin shower video</a>
-          </video>
-        </div>
-        <figcaption>Recorded in the app with a sample payment amount.</figcaption>
-      </figure>
+      <button id="demo" class="hero-pet-button" type="button" style={petStyle}
+        aria-label={coinSound ? "Play Payment Pet's coin shower with sound" : "Play Payment Pet's coin shower"}>
+        <span class="hero-pet-aura" aria-hidden="true"></span>
+        <span class="hero-pet-shadow" aria-hidden="true"></span>
+        <span class="hero-pet-sprite" aria-hidden="true"></span>
+      </button>
+      {coinSound && <audio src={coinSound} preload="auto" data-hero-sound></audio>}
     </div>
   </section>
+
+  <div slot="page-effect" class="hero-coin-shower" data-hero-coins aria-hidden="true"></div>
 
   <section class="feature-section" aria-labelledby="feature-heading">
     <div class="wrap feature-inner">
@@ -97,13 +100,11 @@ const demoVideo = sitePath('/media/coin-shower.mp4');
 </SiteLayout>
 
 <script>
-  const playLink = document.querySelector('[data-play-demo]');
-  const demo = document.querySelector<HTMLVideoElement>('#demo video');
+  import { mountHeroPet } from '../scripts/hero-pet';
 
-  if (playLink && demo) {
-    playLink.addEventListener('click', () => {
-      if (demo.ended) demo.currentTime = 0;
-      void demo.play().catch(() => demo.focus({ preventScroll: true }));
-    });
-  }
+  const pet = document.querySelector<HTMLButtonElement>('.hero-pet-button');
+  const layer = document.querySelector<HTMLElement>('[data-hero-coins]');
+  const sound = document.querySelector<HTMLAudioElement>('[data-hero-sound]');
+
+  if (pet && layer) mountHeroPet(pet, layer, sound);
 </script>

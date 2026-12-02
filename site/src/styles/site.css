@@ -120,8 +120,6 @@ a:focus-visible, summary:focus-visible, video:focus-visible {
 
 .site-nav .nav-guide[aria-current] { background: var(--mint); }
 
-.home-hero { background: #f1f6ed; }
-
 .hero {
   display: grid;
   grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
@@ -217,43 +215,6 @@ h2 { font-size: clamp(2rem, 4.1vw, 3.8rem); }
 
 .requirements-line {
   margin-block-start: .85rem;
-  color: var(--muted);
-  font-size: .875rem;
-}
-
-.demo-panel {
-  padding: .7rem;
-  border: 1px solid #d2dfd1;
-  border-radius: var(--rounded);
-  color: var(--ink);
-  background: var(--surface);
-  box-shadow: 0 1.4rem 2.65rem -1.65rem #223a306b, 0 .25rem .8rem #223a3014;
-}
-
-.demo-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  padding: .22rem .42rem .62rem;
-  font-weight: 700;
-  font-size: .9rem;
-}
-
-.demo-top img { inline-size: 1.8em; }
-.demo-tag { margin-inline-start: auto; color: var(--muted); font-size: .875rem; font-weight: 500; }
-
-.demo-screen {
-  overflow: hidden;
-  border: 1px solid #2c3b3e;
-  border-radius: .8rem;
-  background: #242d33;
-}
-
-.demo-screen video { inline-size: 100%; aspect-ratio: 16 / 9; }
-
-.demo-panel figcaption {
-  padding: .6rem .42rem .15rem;
   color: var(--muted);
   font-size: .875rem;
 }
