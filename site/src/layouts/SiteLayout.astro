@@ -26,7 +26,7 @@ const petIcon = sitePath('/media/pet.png');
     <link rel="icon" href={petIcon} type="image/png" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={[page === 'home' && 'home-page']}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">

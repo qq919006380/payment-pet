@@ -13,36 +13,35 @@ const demoVideo = sitePath('/media/coin-shower.mp4');
   title="Payment Notification Assistant | Payment Pet"
   description="When a payment succeeds, Payment Pet celebrates by showering your screen with gold coins."
 >
-  <section class="hero wrap" aria-labelledby="home-heading">
-    <div class="hero-copy">
-      <p class="availability"><span class="status-dot" aria-hidden="true"></span> Works with Waffo</p>
-      <h1 id="home-heading">Your Payment Notification <em>Assistant</em></h1>
-      <p class="lede">Meet the desktop pet that celebrates a successful payment with a shower of gold coins and a sound.</p>
-      <div class="button-row">
-        {previewDownload ? (
-          <a class="button button-primary" href={previewDownload} download>Download Mac preview <span aria-hidden="true">↓</span></a>
-        ) : (
-          <a class="button button-primary" href={guideUrl}>Set up Waffo <span aria-hidden="true">↗</span></a>
-        )}
-        <a class="button button-outline" href="#demo" data-play-demo>Watch the preview <span aria-hidden="true">↓</span></a>
+  <section class="home-hero" aria-labelledby="home-heading">
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <p class="availability"><span class="status-dot" aria-hidden="true"></span> Works with Waffo</p>
+        <h1 id="home-heading">Your Payment Notification <span class="hero-accent">Assistant</span></h1>
+        <p class="lede">The desktop pet that showers your screen with gold coins when a payment succeeds.</p>
+        <div class="button-row">
+          {previewDownload && <a class="button button-primary" href={previewDownload} download>Download Mac preview</a>}
+          <a class:list={['button', previewDownload ? 'button-outline' : 'button-primary']} href="#demo" data-play-demo>Watch the demo</a>
+          {!previewDownload && <a class="button button-outline" href={guideUrl}>Set up Waffo</a>}
+        </div>
+        <p class="requirements-line">Current build runs on Apple silicon Macs{previewDownload && ' · Local test build'}</p>
       </div>
-      <p class="requirements-line">Current build runs on Apple silicon Macs{previewDownload && ' · Local test build'}</p>
-    </div>
 
-    <figure class="demo-panel" id="demo">
-      <div class="demo-top">
-        <img src={petImage} alt="" />
-        <span>Payment Pet</span>
-        <span class="demo-tag">Coin shower preview</span>
-      </div>
-      <div class="demo-screen">
-        <video controls playsinline preload="metadata" poster={sitePath('/media/coin-shower-poster.webp')} aria-label="Payment Pet coin shower preview">
-          <source src={demoVideo} type="video/mp4" />
-          <a href={demoVideo}>Open the coin shower video</a>
-        </video>
-      </div>
-      <figcaption>Recorded in the app with a sample payment amount.</figcaption>
-    </figure>
+      <figure class="demo-panel" id="demo">
+        <div class="demo-top">
+          <img src={petImage} alt="" />
+          <span>Payment Pet</span>
+          <span class="demo-tag">Coin shower preview</span>
+        </div>
+        <div class="demo-screen">
+          <video controls playsinline preload="metadata" poster={sitePath('/media/coin-shower-poster.webp')} aria-label="Payment Pet coin shower preview">
+            <source src={demoVideo} type="video/mp4" />
+            <a href={demoVideo}>Open the coin shower video</a>
+          </video>
+        </div>
+        <figcaption>Recorded in the app with a sample payment amount.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="feature-section" aria-labelledby="feature-heading">
