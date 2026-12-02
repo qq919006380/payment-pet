@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "id": "pancake",
+  "displayName": "Pancake",
+  "atlas": {
+    "columns": 8,
+    "rows": 9,
+    "cell_width": 192,
+    "cell_height": 208,
+    "width": 1536,
+    "height": 1872
+  },
+  "rows": [
+    {
+      "state": "idle",
+      "row": 0,
+      "frames": 6,
+      "purpose": "calm resting, breathing, and blinking loop",
+      "durationsMs": [
+        280,
+        110,
+        110,
+        140,
+        140,
+        320
+      ]
+    },
+    {
+      "state": "running-right",
+      "row": 1,
+      "frames": 8,
+      "purpose": "rightward drag movement loop",
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    {
+      "state": "running-left",
+      "row": 2,
+      "frames": 8,
+      "purpose": "leftward drag movement loop",
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    {
+      "state": "waving",
+      "row": 3,
+      "frames": 4,
+      "purpose": "greeting or attention gesture",
+      "durationsMs": [
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    {
+      "state": "jumping",
+      "row": 4,
+      "frames": 5,
+      "purpose": "hover or playful jump",
+      "durationsMs": [
+        140,
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    {
+      "state": "failed",
+      "row": 5,
+      "frames": 8,
+      "purpose": "blocked, failed, or cancelled reaction",
+      "durationsMs": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        240
+      ]
+    },
+    {
+      "state": "waiting",
+      "row": 6,
+      "frames": 6,
+      "purpose": "waiting for approval, help, or user input",
+      "durationsMs": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        260
+      ]
+    },
+    {
+      "state": "running",
+      "row": 7,
+      "frames": 6,
+      "purpose": "active task work or processing",
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    {
+      "state": "review",
+      "row": 8,
+      "frames": 6,
+      "purpose": "ready or completed output review",
+      "durationsMs": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        280
+      ]
+    }
+  ],
+  "totalFrames": 57,
+  "source": {
+    "generator": "OpenAI built-in image_gen",
+    "method": "Generated canonical base and grounded state-specific row strips.",
+    "style": "pale mint-green organic blob, subtle gouache grain, simple black curved face, floating bean-shaped hands",
+    "pipeline": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/hatch-pet",
+    "references": [
+      {
+        "basename": "01_紫色咖啡杯.png",
+        "sha256": "7aaa4c2d36b0328ff2f28da51683c7d825a6dc67a52eda0b89b5aecb40c21094"
+      },
+      {
+        "basename": "02_薄荷绿电脑.png",
+        "sha256": "9a1faebc602e65a2b3501e363ffbb8b74242185709c393c1fdfca293b2f2b460"
+      },
+      {
+        "basename": "03_橙黄色爱心.png",
+        "sha256": "d75b221b5fe297dc57cbed02dbfe73ec41bbc49dcaccc23b6a20c195e9f1c729"
+      },
+      {
+        "basename": "04_奶油黄拼图.png",
+        "sha256": "2be074e8ac883d78f08a4b1a380ffd6e38fd4f4872cd14620cd3a3cea0207d6b"
+      },
+      {
+        "basename": "ChatGPT 图像 2026年11月3日 17_34_46-1.png",
+        "sha256": "e51ade2a4c2c12035467262e72ecaf02105339f318987c5de0c8804e658bc9e8"
+      },
+      {
+        "basename": "ChatGPT 图像 2026年11月3日 17_34_57-2.png",
+        "sha256": "98fc2d0d1443552eef1a9d264b4a95428e6269999f91aa6a9fe7e4362f1c8ef2"
+      },
+      {
+        "basename": "ChatGPT 图像 2026年11月3日 17_35_03-4.png",
+        "sha256": "327484dca718f502a6a3c935e6e9b0e10a0ce3bbf772e4d53be72dee62b7ec02"
+      },
+      {
+        "basename": "creating.png",
+        "sha256": "a909fe0edb7d805d760cc7646cf57e59c610bae5b01697bb08a85aa8d046e2d2"
+      },
+      {
+        "basename": "可爱豆形手的青绿色小表情角色.png",
+        "sha256": "1bbdeee20cc632f705dcf67ab656b10cc99bafc4294de528a4ab3edd847935a6"
+      },
+      {
+        "basename": "珊瑚蜜桃色微笑笔记本(blob).png",
+        "sha256": "7463ca481290a998c538d7a366c0839ee869c0a29fa2c84eaa98c4be7e07403b"
+      },
+      {
+        "basename": "眨眼紫色零钱小精灵.png",
+        "sha256": "3f623672f0e4123b49239fe69191edbd1f2d88abbb7536394f5f4acd1a1d0125"
+      }
+    ],
+    "canonicalBaseSha256": "f83896802e4e6b336092abd3b7e768a1a804140ececa61fca2389ab26f98c366",
+    "promptSpec": {
+      "identity": "Pale mint green organic rounded blob, no body outline, subtly grainy watercolor paper texture contained inside sprite, same-color tiny gradients; simple black curved eyes and little smiling mouth; two low-contrast oval spot groups; two separate floating bean-shaped hands are identity components; no legs, feet, butter, syrup, pancake stack, props, coins or icons.",
+      "stylePreset": "painterly",
+      "styleNotes": "Faithful to reference pale mint blob family. Extremely gentle paper/gouache grain, unoutlined soft shape, simple rounded black facial curves. Actual transparent exterior, never paper backdrop.",
+      "rowActions": {
+        "idle": "calm resting, breathing, and blinking loop",
+        "running-right": "rightward drag movement loop",
+        "running-left": "leftward drag movement loop",
+        "waving": "greeting or attention gesture",
+        "jumping": "hover or playful jump",
+        "failed": "blocked, failed, or cancelled reaction",
+        "waiting": "waiting for approval, help, or user input",
+        "running": "active task work or processing",
+        "review": "ready or completed output review"
+      }
+    },
+    "extraction": "official stable-slots after QA-confirmed per-frame fitting flattened the generated jump arc; QA-directed shared body scale/position calibration of real generated frames; tiny-alpha quantization residue erased at alpha<=16, no foreground recoloring",
+    "scaleCalibration": {
+      "targetMedianBodyHeightPx": 148,
+      "jumpCenterRangePx": [
+        89,
+        122
+      ],
+      "method": "uniform per-row Lanczos resize of existing generated frames and translation only; no redraw, frame synthesis, reordering, or duplication",
+      "frames": [
+        {
+          "state": "running",
+          "frame": 0,
+          "sourceSha256": "6182b99ba17d1731113535a99a825440345027e3939fe8bf3862ad9bd302298d",
+          "outputSha256": "f12f09b6af3f9e4b98784d4c639cbd4770d4571391a1988d3101576ef94f108f",
+          "oldBodyBbox": [
+            7,
+            18,
+            184,
+            190
+          ],
+          "newBodyBbox": [
+            20,
+            34,
+            173,
+            182
+          ],
+          "sharedRowScale": 0.8604651162790697,
+          "actualScaleXY": [
+            0.859375,
+            0.8605769230769231
+          ],
+          "oldBodyCenterY": 104.0,
+          "newBodyCenterY": 108.0,
+          "bodyCenterYOffset": 4.0,
+          "rasterOffsetXY": [
+            14,
+            18
+          ],
+          "newWholeSpriteBbox": [
+            18,
+            31,
+            175,
+            184
+          ]
+        },
+        {
+          "state": "running",
+          "frame": 1,
+          "sourceSha256": "28e94cbba2d87115d705d96e0f838182e75d3cdf984cd618498f866aedb058b8",
+          "outputSha256": "c653e033508a074a1b7fd4e9cf016bb3d1c4516427427206b9c032d6b13a5b20",
+          "oldBodyBbox": [
+            7,
+            18,
+            184,
+            190
+          ],
+          "newBodyBbox": [
+            20,
+            34,
+            173,
+            182
+          ],
+          "sharedRowScale": 0.8604651162790697,
+          "actualScaleXY": [
+            0.859375,
+            0.8605769230769231
+          ],
+          "oldBodyCenterY": 104.0,
+          "newBodyCenterY": 108.0,
+          "bodyCenterYOffset": 4.0,
+          "rasterOffsetXY": [
+            14,
+            18
+          ],
+          "newWholeSpriteBbox": [
+            18,
+            31,
+            175,
+            184
+          ]
+        },
+        {
+          "state": "running",
+          "frame": 2,
+          "sourceSha256": "25aadc086cc2cf209702f114841cc8a70a19f1ca8c34c29d5cc05e1ac6e70ef0",
+          "outputSha256": "3cf40eb1eeb7230bfd37adacb4e4292431a13b7f2fab17810e4434c17681ebb3",
+          "oldBodyBbox": [
+            8,
+            18,
+            185,
+            190
+          ],
+          "newBodyBbox": [
+            20,
+            34,
+            172,
+            182
+          ],
+          "sharedRowScale": 0.8604651162790697,
+          "actualScaleXY": [
+            0.859375,
+            0.8605769230769231
+          ],
+          "oldBodyCenterY": 104.0,
+          "newBodyCenterY": 108.0,
+          "bodyCenterYOffset": 4.0,
+          "rasterOffsetXY": [
+            13,
+            18
+          ],
+          "newWholeSpriteBbox": [
+            17,
+            31,
+            174,
+            184
+          ]
+        },
+        {
+          "state": "running",
+          "frame": 3,
+          "sourceSha256": "bec4a6d10ed4faf1b4f5686bbaad2c5d38de16387decc0547589f6eed0387f56",
+          "outputSha256": "2f6a15a120f2e382b32fd3612cdb627f2da7f23d1f628622383e21d329367f48",
+          "oldBodyBbox": [
+            7,
+            18,
+            185,
+            190
+          ],
+          "newBodyBbox": [
+            20,
+            34,
+            173,
+            182
+          ],
+          "sharedRowScale": 0.8604651162790697,
+          "actualScaleXY": [
+            0.859375,
+            0.8605769230769231
+          ],
+          "oldBodyCenterY": 104.0,
+          "newBodyCenterY": 108.0,
+          "bodyCenterYOffset": 4.0,
+          "rasterOffsetXY": [
+            14,
+            18
+          ],
+          "newWholeSpriteBbox": [
+            18,
+            31,
+            175,
+            184
+          ]
+        },
+        {
+          "state": "running",
+          "frame": 4,
+          "sourceSha256": "bada18a322f80667294846196eb451a1e962ddb071fc90a841d7c9ae5bf4edf0",
+          "outputSha256": "495a7ecec7b5c91c1275ecd0a3b234b9020cdf0c852d3971558ce71f05a9cb79",
+          "oldBodyBbox": [
+            7,
+            20,
+            185,
+            190
+          ],
+          "newBodyBbox": [
+            20,
+            34,
+            173,
+            181
+          ],
+          "sharedRowScale": 0.8604651162790697,
+          "actualScaleXY": [
+            0.859375,
+            0.8605769230769231
+          ],
+          "oldBodyCenterY": 105.0,
+          "newBodyCenterY": 107.5,
+          "bodyCenterYOffset": 2.5,
+          "rasterOffsetXY": [
+            14,
+            17
+          ],
+          "newWholeSpriteBbox": [
+            18,
+            31,
+            175,
+            183
+          ]
+        },
+        {
+          "state": "running",
+          "frame": 5,
+          "sourceSha256": "2f0ef474159e37a89c82385414660edd8f30d49ecbae2f8d5c9bc910261d3db1",
+          "outputSha256": "fc1858aefa8786d9b0c36b724bd98bc8b346338ff7592a2fb5d8badd7e4379f4",
+          "oldBodyBbox": [
+            7,
+            18,
+            185,
+            190
+          ],
+          "newBodyBbox": [
+            20,
+            34,
+            173,
+            182
+          ],
+          "sharedRowScale": 0.8604651162790697,
+          "actualScaleXY": [
+            0.859375,
+            0.8605769230769231
+          ],
+          "oldBodyCenterY": 104.0,
+          "newBodyCenterY": 108.0,
+          "bodyCenterYOffset": 4.0,
+          "rasterOffsetXY": [
+            14,
+            18
+          ],
+          "newWholeSpriteBbox": [
+            18,
+            31,
+            175,
+            184
+          ]
+        },
+        {
+          "state": "jumping",
+          "frame": 0,
+          "sourceSha256": "51d904c59d4c0a17bb00a9a1d0fe2a8dd019eabbea0e1f95b42403c389dabf93",
+          "outputSha256": "b546eed4aaa49a02a2cb2e3c5a3aa7708d3dc0673563f71d9bdd346a10da82f0",
+          "oldBodyBbox": [
+            7,
+            31,
+            185,
+            200
+          ],
+          "newBodyBbox": [
+            18,
+            47,
+            175,
+            196
+          ],
+          "sharedRowScale": 0.8809523809523809,
+          "actualScaleXY": [
+            0.8802083333333334,
+            0.8798076923076923
+          ],
+          "oldBodyCenterY": 115.5,
+          "newBodyCenterY": 121.5,
+          "bodyCenterYOffset": 6.0,
+          "rasterOffsetXY": [
+            12,
+            20
+          ],
+          "newWholeSpriteBbox": [
+            16,
+            45,
+            177,
+            198
+          ]
+        },
+        {
+          "state": "jumping",
+          "frame": 1,
+          "sourceSha256": "a5fa6ba3c7b3e2ce601f73538e7c4c941091650610ff2ed963d1c489f5d48958",
+          "outputSha256": "4953e982dcb3763d925fdb074edee362811c005cfad5d83d1f969fb60ca877db",
+          "oldBodyBbox": [
+            8,
+            21,
+            184,
+            189
+          ],
+          "newBodyBbox": [
+            19,
+            35,
+            174,
+            183
+          ],
+          "sharedRowScale": 0.8809523809523809,
+          "actualScaleXY": [
+            0.8802083333333334,
+            0.8798076923076923
+          ],
+          "oldBodyCenterY": 105.0,
+          "newBodyCenterY": 109.0,
+          "bodyCenterYOffset": 4.0,
+          "rasterOffsetXY": [
+            12,
+            17
+          ],
+          "newWholeSpriteBbox": [
+            17,
+            33,
+            176,
+            186
+          ]
+        },
+        {
+          "state": "jumping",
+          "frame": 2,
+          "sourceSha256": "eab3bd861a719505d1c721a9008fcdd376624e380244ae53e18f11567eeb2b8b",
+          "outputSha256": "cb64bfb8aee646413ba69609859ba5c0d58c442de2cff8b579e73788d5fee95d",
+          "oldBodyBbox": [
+            11,
+            7,
+            181,
+            168
+          ],
+          "newBodyBbox": [
+            21,
+            18,
+            172,
+            160
+          ],
+          "sharedRowScale": 0.8809523809523809,
+          "actualScaleXY": [
+            0.8802083333333334,
+            0.8798076923076923
+          ],
+          "oldBodyCenterY": 87.5,
+          "newBodyCenterY": 89.0,
+          "bodyCenterYOffset": 1.5,
+          "rasterOffsetXY": [
+            12,
+            12
+          ],
+          "newWholeSpriteBbox": [
+            19,
+            16,
+            174,
+            162
+          ]
+        },
+        {
+          "state": "jumping",
+          "frame": 3,
+          "sourceSha256": "fb36b8ebc7e01220f577111566910194a24ad059d80c36e60ba6e4b4af5fc229",
+          "outputSha256": "da0f8d93a4eb4aa22b3aabb67e3408510a19b4d8876ea1f3b25a8f2493fe8c60",
+          "oldBodyBbox": [
+            8,
+            21,
+            184,
+            186
+          ],
+          "newBodyBbox": [
+            19,
+            35,
+            174,
+            180
+          ],
+          "sharedRowScale": 0.8809523809523809,
+          "actualScaleXY": [
+            0.8802083333333334,
+            0.8798076923076923
+          ],
+          "oldBodyCenterY": 103.5,
+          "newBodyCenterY": 107.5,
+          "bodyCenterYOffset": 4.0,
+          "rasterOffsetXY": [
+            12,
+            17
+          ],
+          "newWholeSpriteBbox": [
+            17,
+            33,
+            176,
+            183
+          ]
+        },
+        {
+          "state": "jumping",
+          "frame": 4,
+          "sourceSha256": "ea75d024b470b82eee8c08b8101c83499c774380bb4992e56e8ef22ccd12d1fe",
+          "outputSha256": "88aad8c538aa2a42376f8c136a8bb8336f256bf9ad84617a7e09dc2866006e0c",
+          "oldBodyBbox": [
+            7,
+            31,
+            185,
+            200
+          ],
+          "newBodyBbox": [
+            18,
+            47,
+            175,
+            196
+          ],
+          "sharedRowScale": 0.8809523809523809,
+          "actualScaleXY": [
+            0.8802083333333334,
+            0.8798076923076923
+          ],
+          "oldBodyCenterY": 115.5,
+          "newBodyCenterY": 121.5,
+          "bodyCenterYOffset": 6.0,
+          "rasterOffsetXY": [
+            12,
+            20
+          ],
+          "newWholeSpriteBbox": [
+            16,
+            45,
+            177,
+            198
+          ]
+        }
+      ]
+    },
+    "alphaCleanup": {
+      "threshold": 16,
+      "operation": "erase alpha<=16 quantization residue; no foreground recoloring",
+      "rows": [
+        {
+          "state": "failed",
+          "sourceSha256": "ed75631f6a708f03882d9b45efa42a7b20e52ce350855e0edda6d3589193a097",
+          "cleanedSha256": "4639b469d11dff2f165023d77e2032d5b4414de512b60ada00a9a7d8cd55c473",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 39310,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "idle",
+          "sourceSha256": "312aff48a84e75778d65cddf50dbe7fbc2e652ae9e2dfd6d57df32a6a0c676b7",
+          "cleanedSha256": "5371c9aefeb14ac0e461fb3431aa79091ac6a5b4a83a885f3ed8ff9b3577e19e",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 79127,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "jumping",
+          "sourceSha256": "667837eb45ba5e5c6e4ecbeb6ab34c1cf78001684984d1a3d23f1f17e3f2e5d9",
+          "cleanedSha256": "336910c16381f40748b7741b81b2ea2ed54346397fb190864577b8308cae0d4c",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 48998,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "review",
+          "sourceSha256": "659ad5ad54503037ee8f3bf25c6fbb8168267f0e44ce0facd8fd015cab14fa57",
+          "cleanedSha256": "91e68a5669745bf36f384bc5a942bd76caf7e1c4e6ca096a83686b743a30a96a",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 46470,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "running-left",
+          "sourceSha256": "510f109f76505c8369f4fe479cffe00098c45976e59054f734b657b5520aa308",
+          "cleanedSha256": "5986b7a081d377a58d709476012bfc40621116ce630704f2565ba00351284723",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 273926,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "running-right",
+          "sourceSha256": "4a7c1d17e770dbee4d7406b942a6a848c9e68091c5d40161b92d5980b4da968d",
+          "cleanedSha256": "e18b096c5e2a30b3a531312f934bd14167fd46469c4c6c24f01a2a104c888e67",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 58135,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "running",
+          "sourceSha256": "706feb2c2dd79e843b832e627770ab136f4d7ffbbc7ed8e9c33d19da6389553e",
+          "cleanedSha256": "864f02efa8c3812ce2b17595a8f25d1f1970f6134de28b66fc08de1c9bb7afc2",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 36037,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "waiting",
+          "sourceSha256": "99f3e283fea873e361b9a5f944db45c361c5431e3db28c6fda68f6cd9b7d2d69",
+          "cleanedSha256": "bea202f9409e064eb5134c4c481f5e2b833ea49e6e25c7ded22db2c25efc541b",
+          "sourceSize": [
+            2172,
+            724
+          ],
+          "tinyAlphaPixelsErased": 65962,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        },
+        {
+          "state": "waving",
+          "sourceSha256": "d4f7a66b2bab1df8231a75cf9a587e9654398441bd8472e430fba2ec6fbf4f65",
+          "cleanedSha256": "03055810ad22eff2baecf32cef92e5f4b2d74498dc6410721d5e12d2ab427050",
+          "sourceSize": [
+            2170,
+            725
+          ],
+          "tinyAlphaPixelsErased": 36775,
+          "foregroundPixelsRecolored": 0,
+          "brightSaturatedCyanGreenWhitePixelsAboveAlpha16": 0,
+          "nontransparentMagentaPixels": 0
+        }
+      ]
+    },
+    "rowSources": [
+      {
+        "state": "idle",
+        "sourceSha256": "312aff48a84e75778d65cddf50dbe7fbc2e652ae9e2dfd6d57df32a6a0c676b7"
+      },
+      {
+        "state": "running-right",
+        "sourceSha256": "4a7c1d17e770dbee4d7406b942a6a848c9e68091c5d40161b92d5980b4da968d"
+      },
+      {
+        "state": "running-left",
+        "sourceSha256": "510f109f76505c8369f4fe479cffe00098c45976e59054f734b657b5520aa308"
+      },
+      {
+        "state": "waving",
+        "sourceSha256": "d4f7a66b2bab1df8231a75cf9a587e9654398441bd8472e430fba2ec6fbf4f65"
+      },
+      {
+        "state": "jumping",
+        "sourceSha256": "667837eb45ba5e5c6e4ecbeb6ab34c1cf78001684984d1a3d23f1f17e3f2e5d9"
+      },
+      {
+        "state": "failed",
+        "sourceSha256": "ed75631f6a708f03882d9b45efa42a7b20e52ce350855e0edda6d3589193a097"
+      },
+      {
+        "state": "waiting",
+        "sourceSha256": "99f3e283fea873e361b9a5f944db45c361c5431e3db28c6fda68f6cd9b7d2d69"
+      },
+      {
+        "state": "running",
+        "sourceSha256": "706feb2c2dd79e843b832e627770ab136f4d7ffbbc7ed8e9c33d19da6389553e"
+      },
+      {
+        "state": "review",
+        "sourceSha256": "659ad5ad54503037ee8f3bf25c6fbb8168267f0e44ce0facd8fd015cab14fa57"
+      }
+    ]
+  },
+  "quality": {
+    "atlasValidation": "pass",
+    "frameInspectionErrors": 0,
+    "transparentRgbResiduePixels": 0,
+    "unusedCells": "fully transparent",
+    "visualQa": "pass",
+    "motionReview": "All nine states and exact timings inspected from sequential decoded GIF frames; no live playback available. Cross-state body scale, idle blink/breathing, directional hand cadence and compact jump arc pass.",
+    "edgeReview": "Black/white composites of atlas, GIF derivatives and icon passed; no colored fringe, black palette dots, stray backgrounds or missing hands.",
+    "stableSlotsWarnings": "All nine official stable-slots visual review warnings resolved by independent final visual QA.",
+    "reviewedSha256": {
+      "spritesheet.webp": "d0564a640b284076e597f38cf46728c6f7b643f807f9688b2ed86e61718131e1",
+      "preview.gif": "9db0898c3ee5ba88f975f85b0a7c3a82d917ce77b5e22c1b5669e9ab1c107f27",
+      "icon.png": "5a6e2725b3d97936baf7bef02ccf3170a60f94b1a3d1763c3f8b61003511dabe"
+    }
+  },
+  "icon": {
+    "width": 512,
+    "height": 512,
+    "mode": "RGBA",
+    "source": "generated canonical base, deterministically cropped, scaled and transparently padded"
+  },
+  "preview": {
+    "width": 192,
+    "height": 208,
+    "frames": 57,
+    "states": [
+      "idle",
+      "running-right",
+      "running-left",
+      "waving",
+      "jumping",
+      "failed",
+      "waiting",
+      "running",
+      "review"
+    ],
+    "durationMs": 8840,
+    "gifAlphaThreshold": 127,
+    "encoding": "1-bit alpha only for GIF; RGBA atlas/icon retain antialias alpha"
+  },
+  "files": {
+    "spritesheet.webp": {
+      "bytes": 1277692,
+      "sha256": "d0564a640b284076e597f38cf46728c6f7b643f807f9688b2ed86e61718131e1"
+    },
+    "pet.json": {
+      "bytes": 169,
+      "sha256": "9259af413220e7ebd6a5cf63d89199d3cbae05b07c96168828322d65bcb95e5f"
+    },
+    "preview.gif": {
+      "bytes": 961727,
+      "sha256": "9db0898c3ee5ba88f975f85b0a7c3a82d917ce77b5e22c1b5669e9ab1c107f27"
+    },
+    "icon.png": {
+      "bytes": 165079,
+      "sha256": "5a6e2725b3d97936baf7bef02ccf3170a60f94b1a3d1763c3f8b61003511dabe"
+    }
+  }
+}

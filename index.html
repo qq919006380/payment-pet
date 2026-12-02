@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pancake Pet</title></head>
+<body><main id="app" data-status="initializing">
+  <div id="pet-display">
+    <div class="pet-stage" id="drag-region" tabindex="0" aria-label="Pancake：正在连接。拖动移动，右键打开菜单。"><div class="connection-aura" aria-hidden="true"></div><canvas id="pet" width="640" height="500"></canvas><span id="test-badge" class="test-badge" hidden><span aria-hidden="true">🧪</span> <strong id="test-label">测试</strong></span></div>
+    <div id="amounts" role="status" aria-live="polite"></div>
+    <div id="preview-label" class="preview-label" hidden></div>
+    <p id="connection-hint" role="status" hidden></p>
+    <p id="toast" role="status"></p>
+  </div>
+  <section id="details" class="pet-panel" hidden aria-label="连接详情">
+    <div class="detail-head"><span id="state-label">正在连接</span><button id="close-details" aria-label="关闭详情">×</button></div>
+    <p id="environment"></p><p id="message"></p><p id="merchant" class="mono"></p><p id="directory" class="directory"></p>
+    <div class="actions"><button id="reconnect">重新连接</button><button id="export">导出皮肤</button></div><p id="checked">每 5 秒检查成功支付</p>
+  </section>
+</main><script type="module" src="/src/main.ts"></script></body></html>

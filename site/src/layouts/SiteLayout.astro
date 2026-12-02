@@ -1,0 +1,61 @@
+---
+import '../styles/site.css';
+import { sitePath } from '../site-path';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'guide';
+}
+
+const { title, description, page } = Astro.props;
+const localPreview = Boolean(import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL);
+const homeUrl = sitePath('/');
+const guideUrl = sitePath('/waffo-payment-notifications/');
+const petIcon = sitePath('/media/pet.png');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f4e9" />
+    {localPreview && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={petIcon} type="image/png" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={homeUrl} aria-label="Payment Pet home">
+          <span class="brand-icon"><img src={petIcon} alt="" /></span>
+          <span>Payment<span class="brand-accent"> Pet</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href={homeUrl} aria-current={page === 'home' ? 'page' : undefined}>Overview</a>
+          <a class="nav-guide" href={guideUrl} aria-current={page === 'guide' ? 'page' : undefined}>
+            Waffo guide <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <a class="brand" href={homeUrl} aria-label="Payment Pet home">
+            <span class="brand-icon"><img src={petIcon} alt="" /></span>
+            <span>Payment<span class="brand-accent"> Pet</span></span>
+          </a>
+          <p>{page === 'home' ? 'Payment alerts with a coin shower.' : 'Desktop payment notifications for Mac.'}</p>
+        </div>
+        <a href={guideUrl}>Waffo setup guide <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

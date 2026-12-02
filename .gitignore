@@ -1,0 +1,10 @@
+.DS_Store
+/node_modules/
+/dist/
+/target/
+/artifacts/
+/.cache/
+/src/generated/cli/
+/src-tauri/gen/
+/src-tauri/resources/connector/
+/src-tauri/target/

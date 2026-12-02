@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "Pancake pet window and explicit native file dialogs",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
+}

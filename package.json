@@ -1,0 +1,23 @@
+{
+  "name": "@waffo/pancake-desktop-pet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test scripts/*.test.mjs",
+    "build": "pnpm typecheck && vite build",
+    "tauri": "tauri",
+    "check:assets": "node scripts/check-pet-assets.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.5",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

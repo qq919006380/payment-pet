@@ -1,0 +1,6 @@
+{
+  "identifier": "size-controls",
+  "description": "Language updates and closing the pet size controls",
+  "windows": ["pet-size"],
+  "permissions": ["core:event:allow-listen", "core:window:allow-close"]
+}

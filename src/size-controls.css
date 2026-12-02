@@ -1,0 +1,57 @@
+:root {
+  font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #285342;
+  background: transparent;
+}
+
+body { margin: 0; overflow: hidden; }
+main { display: flex; align-items: center; gap: 8px; height: 100vh; padding: 0 6px; }
+
+#size-slider {
+  -webkit-appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  --track-fill: #579075;
+  --size-progress: 50%;
+}
+#size-slider::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--track-fill) var(--size-progress), #e1ebe3 var(--size-progress));
+  box-shadow: 0 0 0 1px #fff9, 0 1px 4px #1c392c44;
+}
+#size-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: -5px;
+  border: 1px solid #a3bca9;
+  border-radius: 50%;
+  background: #f8fff9;
+  box-shadow: 0 1px 4px #1c392c33;
+}
+#size-slider:focus { outline: none; }
+#size-slider:focus-visible::-webkit-slider-thumb { outline: 2px solid #528e72; outline-offset: 2px; }
+#size-slider[aria-invalid=true] { --track-fill: #a54d46; }
+
+#close-size {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid #b8cfc0;
+  border-radius: 50%;
+  background: #f5fff6;
+  box-shadow: 0 1px 4px #1c392c33;
+  color: inherit;
+  font: 600 18px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+#close-size:hover { background: #e4f6e9; }
+#close-size:focus-visible { outline: 2px solid #528e72; outline-offset: 2px; }
+#resize-error { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

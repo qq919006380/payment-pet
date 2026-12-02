@@ -1,0 +1,6 @@
+{
+  "identifier": "coin-shower",
+  "description": "Coin animation playback events",
+  "windows": ["coin-shower"],
+  "permissions": ["core:event:allow-listen"]
+}

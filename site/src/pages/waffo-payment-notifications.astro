@@ -1,0 +1,95 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../site-path';
+
+const previewDownload = import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL;
+---
+
+<SiteLayout
+  page="guide"
+  title="Waffo Payment Notifications on Mac | Payment Pet"
+  description="Install the Pancake CLI, sign in to Waffo, and connect Payment Pet to get desktop alerts for successful payments."
+>
+  <div class="wrap guide-wrap">
+    <header class="guide-intro">
+      <a class="back-link" href={sitePath('/')}><span aria-hidden="true">←</span> Overview</a>
+      <h1>Set Up Waffo Payment Notifications <em>on Mac</em></h1>
+      <p class="lede">Connect Payment Pet to your Waffo merchant account and preview the coin shower when you’re ready.</p>
+    </header>
+
+    <div class="guide-grid">
+      <nav class="guide-index" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#requirements">What you need</a>
+        <ol>
+          <li><a href="#install">Install the app</a></li>
+          <li><a href="#sign-in">Sign in to Pancake CLI</a></li>
+          <li><a href="#connect">Connect to Waffo</a></li>
+          <li><a href="#preview">Preview the coin shower</a></li>
+        </ol>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </nav>
+
+      <article class="guide-article">
+        <section id="requirements" class="guide-section requirements-card" aria-labelledby="requirements-heading">
+          <h2 id="requirements-heading">What you need</h2>
+          <ul>
+            <li>An Apple silicon Mac for this build.</li>
+            <li>A Waffo merchant account.</li>
+            <li><a href="https://nodejs.org/en/download">Node.js</a> 22.14 or newer and a <a href="https://docs.waffo.ai/waffo-pancake-cli-skill">Pancake CLI</a> version that supports background GraphQL queries.</li>
+          </ul>
+        </section>
+
+        <section id="install" class="guide-section" aria-labelledby="install-heading">
+          <h2 id="install-heading"><span class="step-number">1</span> Install the app</h2>
+          <p>Unzip the Mac build, move <strong>Pancake Pet.app</strong> to Applications, then open it.</p>
+          {previewDownload && (
+            <div class="guide-action">
+              <a class="button button-primary" href={previewDownload} download>Download Mac preview <span aria-hidden="true">↓</span></a>
+              <small>This test build is ad-hoc signed and appears as Pancake Pet on your Mac.</small>
+            </div>
+          )}
+        </section>
+
+        <section id="sign-in" class="guide-section" aria-labelledby="sign-in-heading">
+          <h2 id="sign-in-heading"><span class="step-number">2</span> Sign in to Pancake CLI</h2>
+          <p>If you don’t already have the CLI, run the first command in Terminal. Then run <code>pancake login</code> and finish signing in to your merchant account in the browser.</p>
+          <div class="terminal-block">
+            <span>Terminal</span>
+            <pre><code>{'npm install -g @waffo/pancake-cli@next\npancake login'}</code></pre>
+          </div>
+        </section>
+
+        <section id="connect" class="guide-section" aria-labelledby="connect-heading">
+          <h2 id="connect-heading"><span class="step-number">3</span> Connect to Waffo</h2>
+          <p>Open the pet’s menu, choose <strong>Connection details</strong>, then <strong>Reconnect</strong>. Check the selected Test or Production environment before monitoring payments.</p>
+          <p class="guide-note">Payment Pet uses the CLI’s saved login in the same configuration directory. The first scan establishes a baseline before it celebrates new payments.</p>
+        </section>
+
+        <section id="preview" class="guide-section" aria-labelledby="preview-heading">
+          <h2 id="preview-heading"><span class="step-number">4</span> Preview the coin shower</h2>
+          <p>Right-click the pet or open its menu-bar icon, then choose <strong>Coin shower</strong>. This built-in preview works without a login. It plays the sound and shows a sample <strong>+$9.99</strong> if amounts are enabled.</p>
+          <a class="text-link" href={sitePath('/#demo')}>Watch the recorded preview <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section id="troubleshooting" class="guide-section troubleshooting" aria-labelledby="troubleshooting-heading">
+          <h2 id="troubleshooting-heading">Troubleshooting</h2>
+          <dl>
+            <div>
+              <dt>The app asks you to sign in</dt>
+              <dd>Run <code>pancake login</code> again, then choose <strong>Reconnect</strong>.</dd>
+            </div>
+            <div>
+              <dt>Node.js or the CLI is missing</dt>
+              <dd>Check <code>node --version</code> and <code>pancake --version</code> in Terminal. Install or update the missing dependency, then reconnect.</dd>
+            </div>
+            <div>
+              <dt>The app sees a different login</dt>
+              <dd>Check that the app and CLI use the same <code>WAFFO_CONFIG_DIR</code>. The default on macOS is <code>~/.waffo-pancake</code>.</dd>
+            </div>
+          </dl>
+        </section>
+      </article>
+    </div>
+  </div>
+</SiteLayout>

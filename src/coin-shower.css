@@ -1,0 +1,55 @@
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#totals {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(88vw, 70rem);
+  padding: 0 .5rem;
+  color: #af7615;
+  font: 600 min(clamp(1.375rem, 4.8vmin, 3.5rem), calc(74vh / var(--amount-rows, 1)))/1.14 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px #37270f33;
+  user-select: none;
+}
+
+#totals:not([hidden]) {
+  animation: reveal-total 180ms ease-out both;
+}
+
+.preview-heading {
+  font-size: clamp(.75rem, 1.4vmin, 1rem);
+  line-height: 1.35;
+  letter-spacing: normal;
+  margin-bottom: .45em;
+}
+
+.amount-value + .amount-value { margin-top: .12em; }
+
+@keyframes reveal-total {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 6px)); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #totals:not([hidden]) { animation: none; }
+}

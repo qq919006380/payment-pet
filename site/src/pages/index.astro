@@ -1,0 +1,110 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../site-path';
+
+const previewDownload = import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL;
+const guideUrl = sitePath('/waffo-payment-notifications/');
+const petImage = sitePath('/media/pet.png');
+const demoVideo = sitePath('/media/coin-shower.mp4');
+---
+
+<SiteLayout
+  page="home"
+  title="Payment Notification Assistant | Payment Pet"
+  description="When a payment succeeds, Payment Pet celebrates by showering your screen with gold coins."
+>
+  <section class="hero wrap" aria-labelledby="home-heading">
+    <div class="hero-copy">
+      <p class="availability"><span class="status-dot" aria-hidden="true"></span> Works with Waffo</p>
+      <h1 id="home-heading">Your Payment Notification <em>Assistant</em></h1>
+      <p class="lede">Meet the desktop pet that celebrates a successful payment with a shower of gold coins and a sound.</p>
+      <div class="button-row">
+        {previewDownload ? (
+          <a class="button button-primary" href={previewDownload} download>Download Mac preview <span aria-hidden="true">↓</span></a>
+        ) : (
+          <a class="button button-primary" href={guideUrl}>Set up Waffo <span aria-hidden="true">↗</span></a>
+        )}
+        <a class="button button-outline" href="#demo" data-play-demo>Watch the preview <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="requirements-line">Current build runs on Apple silicon Macs{previewDownload && ' · Local test build'}</p>
+    </div>
+
+    <figure class="demo-panel" id="demo">
+      <div class="demo-top">
+        <img src={petImage} alt="" />
+        <span>Payment Pet</span>
+        <span class="demo-tag">Coin shower preview</span>
+      </div>
+      <div class="demo-screen">
+        <video controls playsinline preload="metadata" poster={sitePath('/media/coin-shower-poster.webp')} aria-label="Payment Pet coin shower preview">
+          <source src={demoVideo} type="video/mp4" />
+          <a href={demoVideo}>Open the coin shower video</a>
+        </video>
+      </div>
+      <figcaption>Recorded in the app with a sample payment amount.</figcaption>
+    </figure>
+  </section>
+
+  <section class="feature-section" aria-labelledby="feature-heading">
+    <div class="wrap feature-inner">
+      <div class="pet-portrait">
+        <img src={petImage} width="512" height="512" alt="Payment Pet, a smiling mint-green desktop companion" loading="lazy" />
+      </div>
+      <div class="feature-copy">
+        <h2 id="feature-heading">A little celebration<br />for a real sale.</h2>
+        <dl class="benefits">
+          <div>
+            <dt>See the sale on your desktop</dt>
+            <dd>The pet tosses coins across your screen when it sees a new successful Waffo payment.</dd>
+          </div>
+          <div>
+            <dt>Keep amounts private when you need to</dt>
+            <dd>Turn amounts off from the menu while keeping the animation and sound.</dd>
+          </div>
+          <div>
+            <dt>Connect with the Pancake CLI</dt>
+            <dd>The app uses your existing CLI session to check payments with read-only access.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap setup-section" aria-labelledby="setup-heading">
+    <div class="setup-copy">
+      <h2 id="setup-heading">Set up Waffo payment alerts</h2>
+      <p>Install the app, sign in to the CLI, then connect. The coin shower preview is available before you sign in.</p>
+    </div>
+    <a class="button button-primary" href={guideUrl}>Read the Waffo guide <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section class="wrap faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Before you start</h2>
+    <div class="faq-list">
+      <details>
+        <summary>What do I need to receive payment notifications?</summary>
+        <p>An Apple silicon Mac, a Waffo merchant account, Node.js 22.14 or newer, and a compatible Pancake CLI.</p>
+      </details>
+      <details>
+        <summary>Can I try the effect without signing in?</summary>
+        <p>Yes. Right-click the pet or open the menu-bar icon and choose <strong>Coin shower</strong>. The effect uses a sample amount and does not create a payment.</p>
+      </details>
+      <details>
+        <summary>Will old payments trigger the effect?</summary>
+        <p>The first scan establishes a baseline for your merchant and environment. After that, newly successful payments can trigger the effect.</p>
+      </details>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  const playLink = document.querySelector('[data-play-demo]');
+  const demo = document.querySelector<HTMLVideoElement>('#demo video');
+
+  if (playLink && demo) {
+    playLink.addEventListener('click', () => {
+      if (demo.ended) demo.currentTime = 0;
+      void demo.play().catch(() => demo.focus({ preventScroll: true }));
+    });
+  }
+</script>
