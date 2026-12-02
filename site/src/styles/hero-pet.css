@@ -61,6 +61,20 @@
   filter: blur(.48rem);
 }
 
+.hero-pet-amount {
+  align-self: start;
+  justify-self: end;
+  margin-block-start: .35em;
+  color: #8d5a0d;
+  font-size: clamp(1.8rem, 5vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1;
+  text-shadow: 0 0 .45em #f5d88f;
+  white-space: nowrap;
+  opacity: 0;
+}
+
 .hero-coin-shower {
   display: grid;
   grid-area: 1 / 1 / -1;

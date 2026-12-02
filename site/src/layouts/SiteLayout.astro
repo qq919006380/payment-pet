@@ -1,6 +1,8 @@
 ---
 import '../styles/site.css';
 import { sitePath } from '../site-path';
+import { localMacDownload, macBetaUrl } from '../mac-download';
+import coinAudio from '../../../assets/audio/asset-info.json';
 
 interface Props {
   title: string;
@@ -9,7 +11,7 @@ interface Props {
 }
 
 const { title, description, page } = Astro.props;
-const localPreview = Boolean(import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL);
+const localPreview = Boolean(localMacDownload && !macBetaUrl);
 const homeUrl = sitePath('/');
 const guideUrl = sitePath('/waffo-payment-notifications/');
 const petIcon = sitePath('/media/pet.png');
@@ -53,8 +55,12 @@ const petIcon = sitePath('/media/pet.png');
             <span>Payment<span class="brand-accent"> Pet</span></span>
           </a>
           <p>{page === 'home' ? 'Payment alerts with a coin shower.' : 'Desktop payment notifications for Mac.'}</p>
+          {page === 'home' && <p class="sound-credit"><a href={coinAudio.sourcePage}>Coin sound by Sonilo</a></p>}
         </div>
-        <a href={guideUrl}>Waffo setup guide <span aria-hidden="true">↗</span></a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href={guideUrl}>Waffo setup guide <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/qq919006380/payment-pet">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
     </footer>
     <slot name="page-effect" />

@@ -1,8 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { macBetaUrl, macDownloadUrl } from '../mac-download';
 import { sitePath } from '../site-path';
-
-const previewDownload = import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL;
 ---
 
 <SiteLayout
@@ -43,11 +42,21 @@ const previewDownload = import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL;
         <section id="install" class="guide-section" aria-labelledby="install-heading">
           <h2 id="install-heading"><span class="step-number">1</span> Install the app</h2>
           <p>Unzip the Mac build, move <strong>Pancake Pet.app</strong> to Applications, then open it.</p>
-          {previewDownload && (
+          {macDownloadUrl ? (
             <div class="guide-action">
-              <a class="button button-primary" href={previewDownload} download>Download Mac preview <span aria-hidden="true">↓</span></a>
-              <small>This test build is ad-hoc signed and appears as Pancake Pet on your Mac.</small>
+              <a class="button button-primary" href={macDownloadUrl} download>{macBetaUrl ? 'Download Mac beta' : 'Download for Mac'} <span aria-hidden="true">↓</span></a>
+              {macBetaUrl ? (
+                <>
+                  <small>Apple silicon · macOS 13 or later · Beta</small>
+                  <p class="guide-note">Apple hasn’t notarized this beta. If macOS blocks it, verify the download and see <a href="https://support.apple.com/en-us/102445">Apple’s first-launch instructions</a>.</p>
+                  <a class="text-link" href={`${macBetaUrl}.sha256`} download>SHA-256 checksum</a>
+                </>
+              ) : (
+                <small>This test build is ad-hoc signed and appears as Pancake Pet on your Mac.</small>
+              )}
             </div>
+          ) : (
+            <p class="guide-note">A Mac installer is not currently available to download from this site.</p>
           )}
         </section>
 

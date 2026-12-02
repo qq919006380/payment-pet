@@ -1,15 +1,15 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { localMacDownload, macBetaUrl, macDownloadUrl } from '../mac-download';
 import { sitePath } from '../site-path';
 import '../styles/hero-pet.css';
 import petAtlas from '../../../assets/desktop-pet/spritesheet.webp';
+import coinSound from '../../../assets/audio/coins.wav?url';
 import { PANCAKE_THEME } from '../../../src/theme';
 
-const previewDownload = import.meta.env.PUBLIC_PREVIEW_DOWNLOAD_URL;
 const guideUrl = sitePath('/waffo-payment-notifications/');
 const petImage = sitePath('/media/pet.png');
-// The current clip is for local evaluation while distribution rights are unverified.
-const coinSound = import.meta.env.DEV ? (await import('../../../assets/audio/coins.wav?url')).default : undefined;
+const exampleAmount = '$200';
 const petStyle = {
   '--pet-atlas': `url("${petAtlas.src}")`,
   '--pet-atlas-size': `${PANCAKE_THEME.columns * 100}% ${PANCAKE_THEME.rows * 100}%`,
@@ -29,19 +29,24 @@ const petStyle = {
         <h1 id="home-heading">Your Payment Notification <span class="hero-accent">Assistant</span></h1>
         <p class="lede">The desktop pet that showers your screen with gold coins when a payment succeeds.</p>
         <div class="button-row">
-          {previewDownload && <a class="button button-primary" href={previewDownload} download>Download Mac preview</a>}
-          <a class:list={['button', previewDownload ? 'button-outline' : 'button-primary']} href={guideUrl}>Set up Waffo</a>
+          {macDownloadUrl ? (
+            <a class="button button-primary" href={macDownloadUrl} download>{macBetaUrl ? 'Download Mac beta' : 'Download for Mac'}</a>
+          ) : (
+            <a class="button button-primary" href={`${guideUrl}#install`}>Install on Mac</a>
+          )}
+          <a class="button button-outline" href={guideUrl}>Set up Waffo</a>
         </div>
-        <p class="requirements-line">Current build runs on Apple silicon Macs{previewDownload && ' · Local test build'}</p>
+        <p class="requirements-line">{macBetaUrl ? 'Apple silicon · macOS 13+ · Beta' : `Current build runs on Apple silicon Macs${localMacDownload ? ' · Local test build' : ''}`}</p>
       </div>
 
       <button id="demo" class="hero-pet-button" type="button" style={petStyle}
-        aria-label={coinSound ? "Play Payment Pet's coin shower with sound" : "Play Payment Pet's coin shower"}>
+        aria-label={`Play a sample ${exampleAmount} coin shower with sound`}>
         <span class="hero-pet-aura" aria-hidden="true"></span>
         <span class="hero-pet-shadow" aria-hidden="true"></span>
         <span class="hero-pet-sprite" aria-hidden="true"></span>
+        <span class="hero-pet-amount" aria-hidden="true">+{exampleAmount}</span>
       </button>
-      {coinSound && <audio src={coinSound} preload="auto" data-hero-sound></audio>}
+      <audio src={coinSound} preload="metadata" data-hero-sound></audio>
     </div>
   </section>
 

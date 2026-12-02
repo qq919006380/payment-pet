@@ -297,7 +297,9 @@ h2 { font-size: clamp(2rem, 4.1vw, 3.8rem); }
 .footer-inner { flex-wrap: wrap; }
 .footer-inner .brand { color: var(--ink); }
 .footer-inner p { margin-block-start: .45rem; }
-.footer-inner > a { font-weight: 680; text-underline-offset: .22em; }
+.sound-credit { font-size: .8rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; }
+.footer-links a { font-weight: 680; text-underline-offset: .22em; }
 
 .guide-wrap { padding-block: clamp(2.3rem, 6vw, 5rem); }
 .guide-intro { padding-block-end: clamp(1.9rem, 4.8vw, 3.5rem); }

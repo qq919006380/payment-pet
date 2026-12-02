@@ -1,5 +1,12 @@
 import { createCoinFaces } from '../../../src/coin-art.ts';
-import { PANCAKE_THEME } from '../../../src/theme.ts';
+import { PANCAKE_THEME, type PetAnimation } from '../../../src/theme.ts';
+
+const amountFrames: Keyframe[] = [
+  { offset: 0, opacity: 0, transform: 'translateY(.45em) scale(.92)', easing: 'ease-out' },
+  { offset: .18, opacity: 1, transform: 'translateY(0) scale(1.02)', easing: 'ease-out' },
+  { offset: .67, opacity: 1, transform: 'translateY(-.24em) scale(1)' },
+  { offset: 1, opacity: 0, transform: 'translateY(-.65em) scale(1)' },
+];
 
 function prepareCoins(layer: HTMLElement): void {
   if (layer.childElementCount) return;
@@ -22,24 +29,30 @@ function prepareCoins(layer: HTMLElement): void {
   layer.append(...coins);
 }
 
+function spriteSequence(animation: PetAnimation): { frames: Keyframe[]; duration: number } {
+  const { columns, rows, animations } = PANCAKE_THEME;
+  const { row, durationsMs } = animations[animation];
+  const duration = durationsMs.reduce<number>((total, time) => total + time, 0);
+  const y = `${row / (rows - 1) * 100}%`;
+  let elapsed = 0;
+  const frames: Keyframe[] = durationsMs.map((time, index) => {
+    const offset = elapsed / duration;
+    elapsed += time;
+    return { offset, backgroundPosition: `${index / (columns - 1) * 100}% ${y}`, easing: 'steps(1, end)' };
+  });
+  frames.push({ ...frames.at(-1), offset: 1 });
+  return { frames, duration };
+}
+
 export function mountHeroPet(pet: HTMLButtonElement, layer: HTMLElement, sound: HTMLAudioElement | null): void {
   const sprite = pet.querySelector<HTMLElement>('.hero-pet-sprite');
-  if (!sprite) return;
+  const amount = pet.querySelector<HTMLElement>('.hero-pet-amount');
+  if (!sprite || !amount) return;
 
-  const { columns, rows, animations } = PANCAKE_THEME;
-  const { row, durationsMs } = animations.jumping;
-  const jumpDuration = durationsMs.reduce<number>((total, duration) => total + duration, 0);
-  const jumpRow = `${row / (rows - 1) * 100}%`;
-  let elapsed = 0;
-  const jumpFrames: Keyframe[] = durationsMs.map((duration, index) => {
-    const offset = elapsed / jumpDuration;
-    elapsed += duration;
-    return { offset, backgroundPosition: `${index / (columns - 1) * 100}% ${jumpRow}`, easing: 'steps(1, end)' };
-  });
-  jumpFrames.push({ ...jumpFrames.at(-1), offset: 1 });
-
+  const jump = spriteSequence('jumping');
+  const wave = spriteSequence('waving');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let jump: Animation | undefined;
+  let celebrationAnimations: Animation[] = [];
   let soundEnabled = false;
 
   const celebrate = (playSound: boolean): void => {
@@ -53,8 +66,17 @@ export function mountHeroPet(pet: HTMLButtonElement, layer: HTMLElement, sound: 
     void layer.offsetWidth;
     layer.classList.add('is-celebrating');
 
-    jump?.cancel();
-    if (!reducedMotion.matches) jump = sprite.animate(jumpFrames, jumpDuration);
+    for (const animation of celebrationAnimations) animation.cancel();
+    const revealAt = layer.getAnimations({ subtree: true }).reduce((latest, animation) => {
+      const endTime = animation.effect?.getComputedTiming().endTime;
+      return typeof endTime === 'number' ? Math.max(latest, endTime) : latest;
+    }, 0);
+    const fadeFrames = reducedMotion.matches ? amountFrames.map(({ opacity, offset }) => ({ opacity, offset })) : amountFrames;
+    celebrationAnimations = [amount.animate(fadeFrames, { delay: revealAt, duration: 1450 })];
+    if (!reducedMotion.matches) {
+      celebrationAnimations.push(sprite.animate(jump.frames, jump.duration));
+      celebrationAnimations.push(sprite.animate(wave.frames, { delay: revealAt, duration: wave.duration }));
+    }
 
     if (playSound && sound) {
       sound.currentTime = 0;
