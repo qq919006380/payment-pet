@@ -16,9 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       publish: ${{ steps.visibility.outputs.publish }}
-    defaults:
-      run:
-        working-directory: site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,7 +29,7 @@ jobs:
           npm install --global "$(node -p "require('./package.json').packageManager")"
           pnpm install --frozen-lockfile
       - name: Build the static site
-        run: pnpm exec astro build --base "/${GITHUB_REPOSITORY#*/}"
+        run: pnpm --filter payment-pet-site build --base "/${GITHUB_REPOSITORY#*/}"
       - name: Check whether the website can be published
         id: visibility
         if: inputs.publish && github.ref_name == github.event.repository.default_branch

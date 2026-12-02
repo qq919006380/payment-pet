@@ -54,11 +54,17 @@ The atlas follows the official OpenAI hatch-pet V1 layout: 1536×1872, eight col
 
 ## Local development
 
-Build on the target operating system with Node.js 22.14+, pinned pnpm and stable Rust. macOS needs Xcode Command Line Tools; Windows needs Rust MSVC, C++ build tools and WebView2.
+The desktop app at the repository root and the Astro website in `site/` share one pnpm workspace and lockfile. Use Node.js 24.21 or later in the 24.x series and the pnpm version pinned in the root `package.json`. To build the desktop app, also install stable Rust and the native tools for the target OS. macOS needs Xcode Command Line Tools. Windows needs Rust MSVC, C++ build tools and WebView2.
 
 ```sh
 # Pancake Pet repository root
 pnpm install --frozen-lockfile
+
+# Website (local preview or static build in site/dist)
+pnpm --filter payment-pet-site dev
+pnpm --filter payment-pet-site build
+
+# Desktop app
 pnpm tauri dev
 
 # Native installer (macOS .app/.dmg; Windows NSIS/MSI)
@@ -77,6 +83,18 @@ cargo clippy --locked --manifest-path src-tauri/Cargo.toml -- -D warnings
 ```
 
 The watcher tests cover polling, delivery and the CLI adapter with synthetic payment fixtures. Native exporter tests inspect the ZIP allowlist and verify that existing files are preserved. Verify dragging, tray quit, sleep/wake, scaling, fresh installation and Codex import on each platform before release.
+
+## Releases
+
+Pushing to the private source repository runs desktop CI. Successful builds keep their installers as GitHub Actions artifacts for 14 days. The live website is served from the `main` branch of the separate [payment-pet-site repository](https://github.com/qq919006380/payment-pet-site). Publishing to that repository is a separate step.
+
+Run this from the workspace root to build the website locally against the existing Mac beta.
+
+```sh
+PUBLIC_MAC_BETA_ARCHIVE=payment-pet-0.1.0-macos-arm64-beta.zip pnpm --filter payment-pet-site build --base /payment-pet-site
+```
+
+This sets the download link. The matching ZIP and its `.sha256` file live under `downloads/` in the published site and can be reused for website-only updates.
 
 ## Structure
 
