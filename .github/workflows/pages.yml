@@ -169,6 +169,7 @@ jobs:
         if: steps.current.outputs.publish == 'true'
         with:
           path: ${{ runner.temp }}/site
+          include-hidden-files: true # Keep the staged .nojekyll marker.
       - name: Deploy to GitHub Pages
         id: deployment
         if: steps.current.outputs.publish == 'true'

@@ -4,6 +4,8 @@ A standalone macOS and Windows companion for Pancake. The mascot follows the sup
 
 ## Install
 
+[Download the Apple Silicon Mac beta from the Payment Pet website](https://qq919006380.github.io/payment-pet/). The [Waffo installation guide](https://qq919006380.github.io/payment-pet/waffo-payment-notifications/) includes the SHA-256 checksum and first-launch instructions.
+
 - macOS. Copy `Pancake Pet.app` to Applications. If you have a `.dmg`, open it first and copy the app from the mounted disk image.
 - Windows. Run the Pancake Pet `.exe` or `.msi` installer and follow the on-screen steps.
 
@@ -98,7 +100,7 @@ Push changes to `main` in `qq919006380/payment-pet`. The website source is in `a
 - Other desktop changes run the existing macOS and Windows checks. Successful desktop jobs store installers as GitHub Actions artifacts for 14 days.
 - Pull requests, other source branches and manual runs of **GitHub Pages** produce a downloadable `website-preview` artifact. Manual runs always stop at preview. With Pages disabled, pushes to `main` also stop at preview.
 
-For the first cutover, select **Settings → Pages → Source → GitHub Actions** in `payment-pet` and push the next website or desktop-version change to `main`. The default project URL is `https://qq919006380.github.io/payment-pet/`. A personal private repository requires GitHub Pro for Pages. GitHub Free supports Pages from a public repository. The legacy `/payment-pet-site/` URL belongs to the old repository. [GitHub Pages availability and project URLs](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+GitHub Pages uses **GitHub Actions** as its publishing source in this repository. The live website and its downloads are served from [qq919006380.github.io/payment-pet](https://qq919006380.github.io/payment-pet/).
 
 To check the complete website locally, run the following from the workspace root after installing dependencies.
 
