@@ -91,15 +91,28 @@ The watcher tests cover polling, delivery and the CLI adapter with synthetic pay
 
 ## Releases
 
-On pushes and pull requests, desktop changes run the macOS and Windows checks, and website changes run the website tests and static build. Changes to the shared pet package or root pnpm configuration run both workflows. You can also run either workflow manually. Successful desktop builds store installers as GitHub Actions artifacts for 14 days. Website builds in the private source repository produce a `website-preview` artifact. To update the live website, publish the static files to the `main` branch of the separate [payment-pet-site repository](https://github.com/qq919006380/payment-pet-site).
+Push changes to `main` in `qq919006380/payment-pet`. The website source is in `apps/web/`. The `release/site` branch of the same repository stores the static site and its versioned downloads. Actions manages that branch. The original 0.1.0 Apple Silicon beta and its checksum are already there.
 
-Run this from the workspace root to build the website locally against the existing Mac beta.
+- Website or shared artwork changes run the website tests and rebuild the site. Once Pages is enabled, a successful push to `main` deploys the site with its download button.
+- For a new Apple Silicon beta, update the desktop version in `apps/desktop/src-tauri/tauri.conf.json` and push it with the intended desktop changes. When that version has no archive, the workflow tests the desktop app, builds it on an Apple Silicon runner, verifies its ad-hoc signature, and publishes the ZIP and SHA-256 checksum with the website. A website update reuses the existing version byte-for-byte. Older downloads keep their versioned paths on the new site.
+- Other desktop changes run the existing macOS and Windows checks. Successful desktop jobs store installers as GitHub Actions artifacts for 14 days.
+- Pull requests, other source branches and manual runs of **GitHub Pages** produce a downloadable `website-preview` artifact. Manual runs always stop at preview. With Pages disabled, pushes to `main` also stop at preview.
+
+For the first cutover, select **Settings → Pages → Source → GitHub Actions** in `payment-pet` and push the next website or desktop-version change to `main`. The default project URL is `https://qq919006380.github.io/payment-pet/`. A personal private repository requires GitHub Pro for Pages. GitHub Free supports Pages from a public repository. The legacy `/payment-pet-site/` URL belongs to the old repository. [GitHub Pages availability and project URLs](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+To check the complete website locally, run the following from the workspace root after installing dependencies.
 
 ```sh
-PUBLIC_MAC_BETA_ARCHIVE=payment-pet-0.1.0-macos-arm64-beta.zip pnpm --filter payment-pet-site build --base /payment-pet-site
+preview=$(mktemp -d)
+git fetch origin release/site
+git archive FETCH_HEAD | tar -x -C "$preview"
+archive=$(python3 scripts/release/prepare_site.py plan "$preview" | sed -n 's/^archive=//p')
+PUBLIC_MAC_BETA_ARCHIVE="$archive" pnpm --filter payment-pet-site build --base /payment-pet
+python3 scripts/release/prepare_site.py assemble "$preview" apps/web/dist "$preview/payment-pet" --base /payment-pet
+python3 -m http.server --bind 127.0.0.1 --directory "$preview" 8080
 ```
 
-This sets the download link. The matching ZIP and its `.sha256` file live under `downloads/` in the published site and can be reused for website-only updates.
+Open `http://127.0.0.1:8080/payment-pet/`. This example uses a desktop version already present in `release/site`.
 
 ## Structure
 
